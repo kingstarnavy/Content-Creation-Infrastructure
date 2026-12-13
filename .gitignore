@@ -1,0 +1,61 @@
+# ===== أسرار ومفاتيح — مش تطلع على GitHub أبداً =====
+.env
+.env.local
+.env.production
+*.key
+*.pem
+secrets.json
+credentials.json
+token.txt
+
+# ===== ملفات ميديا كبيرة (بتفضل على جهازك) =====
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.psd
+
+# ===== موديلات وأصوات (بالحجم الكبير) =====
+models/
+voices/
+*.onnx
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# ===== مخرجات الشغل المؤقتة =====
+output/
+temp/
+tmp/
+*.tmp
+*.log
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ===== إعدادات المحرر =====
+.vscode/
+.idea/
+*.swp
+
+# ===== نظام التشغيل =====
+.DS_Store
+Thumbs.db
+desktop.ini
