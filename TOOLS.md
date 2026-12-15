@@ -6,6 +6,8 @@
 
 **مفيش أداة مدفوعة في الريبو ده.** أي أداة بتطلب اشتراك أو ترخيص مدفوع اتشالت.
 
+قسم **Virtual_Tours** (رقم 5) اتأكدت منه يوم **15 ديسمبر 2026** بنفس الطريقة. فيه استثناء واحد: **Hugin** مشروعها على SourceForge مش GitHub، فاتأكدت منه من موقعه الرسمي.
+
 ---
 
 ## 1) Scripts — الفكرة والبحث والسكريبت
@@ -61,7 +63,25 @@
 | [Argos Translate](https://github.com/argosopentech/argos-translate) | MIT | 2026-11 | ترجمة السب تايتلز أوفلاين | `argospm install translate-en_ar` |
 | [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | AGPL-3.0 | 2026-12 | خدمة ترجمة كاملة تشتغل على جهازك | Docker |
 
-**الإجمالي: 33 أداة متأكد منها وموجودة وبتتحدّث.**
+## 5) Virtual_Tours — الجولات الافتراضية
+
+| الأداة | الرخصة | آخر تحديث | بتعمل إيه | إزاي ننادي عليها |
+|---|---|---|---|---|
+| [Meshroom](https://github.com/alicevision/Meshroom) | MPL-2.0 | 2026-12 | يحوّل صور كتير لمجسّم ثلاثي الأبعاد بواجهة سهلة: تسحب الصور وتدوس Start | برنامج بواجهة |
+| [AliceVision](https://github.com/alicevision/AliceVision) | MPL-2.0 | 2026-12 | المحرك اللي شغال جوّه Meshroom، لو حبيت تشغّله من غير واجهة | `meshroom_photogrammetry --input images --output out` |
+| [COLMAP](https://github.com/colmap/colmap) | BSD-3-Clause | 2026-12 | بيحدّد مكان كل صورة في المكان — الأساس اللي أدوات الـ 3D كلها بتبدأ منه | `colmap automatic_reconstructor --workspace_path out --image_path images` |
+| [OpenSplat](https://github.com/WebODM/OpenSplat) | AGPL-3.0 | 2026-11 | يبني مشهد Gaussian Splat من مجلد صور، وبيشتغل على المعالج العادي كمان | `opensplat images/ -o scene.ply -n 2000` |
+| [gsplat](https://github.com/nerfstudio-project/gsplat) | Apache-2.0 | 2026-12 | نفس فكرة الـ splat بس كمكتبة للكود، وأسرع على كارت NVIDIA | من Python |
+| [SuperSplat](https://github.com/playcanvas/supersplat) | MIT | 2026-12 | محرر ومشاهد للمشاهد الـ splat في المتصفح: قص الزيادة وتصدير ملف جاهز للنشر | من المتصفح: superspl.at/editor |
+| [Pannellum](https://github.com/mpetroff/pannellum) | MIT | 2026-11 | مشاهد 360 خفيف تحطه في أي صفحة ويب | سطرين HTML في صفحتك |
+| [model-viewer](https://github.com/google/model-viewer) | Apache-2.0 | 2026-12 | يعرض مجسّم 3D في الصفحة، وكمان بالواقع المعزز على الموبايل | `<model-viewer src="scene.glb">` |
+| [three.js](https://github.com/mrdoob/three.js) | MIT | 2026-12 | مكتبة الجرافيكس اللي معظم مشاهدات الويب مبنية عليها | `import * as THREE from "three"` |
+| [Blender](https://github.com/blender/blender) | GPL | 2026-12 | تنظيف المجسّم: قص الزيادة، ضغط الملف، تصدير GLB | برنامج بواجهة |
+| [Hugin](https://hugin.sourceforge.net/) | GPL-2.0 | 2026-11 | يلزق صور كتير متجاورة في صورة 360 واحدة (stitching) | برنامج بواجهة / `hugin_executor --stitching project.pto` |
+
+**ملاحظة:** GitHub بيعرض رخصة Meshroom و AliceVision و COLMAP و Blender كـ `NOASSERTION` لأنه مش بيعرف يقراها أوتوماتيك، بس ملف الرخصة جوّه كل واحد منهم مكتوب فيه صريح: MPL-2.0 و MPL-2.0 و BSD-3-Clause و GPL. التفاصيل والوصفات في [`Virtual_Tours/README.md`](Virtual_Tours/README.md).
+
+**الإجمالي: 44 أداة متأكد منها وموجودة وبتتحدّث** (منهم Hugin اللي مش على GitHub — اتأكدت منه من موقعه الرسمي).
 
 ---
 
@@ -80,6 +100,11 @@
 | [open-webui/open-webui](https://github.com/open-webui/open-webui) | رخصته مخصّصة اسمها "Open WebUI License" فيها شروط على العلامة، مش MIT/Apache/GPL. |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | رخصته "fair-code" (Sustainable Use) — مش مفتوحة المصدر بالكامل، وفيها قيود على الاستخدام التجاري. |
 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | رخصته مجانية للأفراد بس، ومحتاجة **ترخيص مدفوع** للشركات الكبيرة. مفيش مدفوع هنا. |
+| [nerfstudio-project/nerfstudio](https://github.com/nerfstudio-project/nerfstudio) | آخر تحديث يوليو 2025 (أكتر من سنة ونص). الجزء اللي بيتحدّث منه فعلاً هو `gsplat` وهو في الجدول فوق، وOpenSplat بيغطي نفس الشغل. |
+| [graphdeco-inria/gaussian-splatting](https://github.com/graphdeco-inria/gaussian-splatting) | المرجع الأصلي للبحث (آخر تحديث أكتوبر 2025)، ورخصته مش واضحة على GitHub (`NOASSERTION`). البديل العملي: OpenSplat. |
+| [colmap/pycolmap](https://github.com/colmap/pycolmap) | اتقفل (archived) في يوليو 2024. |
+| [antimatter15/splat](https://github.com/antimatter15/splat) | مشاهد splat بسيط، آخر تحديث نوفمبر 2025. SuperSplat أحدث وأكتر اكتمال. |
+| [ndevenish/Hugin](https://github.com/ndevenish/Hugin) | مرآة قديمة على GitHub، اتقفلت سنة 2016. Hugin نفسه على SourceForge وهو اللي في الجدول. |
 
 ## إزاي نتأكد تاني في المستقبل؟
 
